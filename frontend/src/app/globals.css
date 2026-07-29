@@ -1,0 +1,257 @@
+/* Framework styles: Tailwind utilities, animation helpers, and shadcn defaults. */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Dark-mode utilities activate when an ancestor has the `.dark` class. */
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Tailwind theme bridge
+ * Maps the editable design tokens below to classes such as bg-background,
+ * text-foreground, border-border, font-heading, and rounded-lg.
+ */
+@theme inline {
+  /* Application surfaces and typography. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-geist-sans);
+
+  /* Sidebar-specific colors. */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+
+  /* Data-visualization palette. */
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+
+  /* Semantic UI colors used by controls, states, and containers. */
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  /* Radius scale: change --radius in :root to reshape the whole interface. */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Full-height document root and browser-native color behavior. */
+html {
+  min-height: 100%;
+  color-scheme: light;
+}
+
+/* Global page canvas, rhythm, and text rendering. */
+body {
+  min-height: 100%;
+  margin: 0;
+  line-height: 1.5;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Predictable sizing: padding and borders stay inside declared dimensions. */
+* {
+  box-sizing: border-box;
+}
+
+/* Global link baseline; add decoration here to affect every plain anchor. */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Native form controls use the same configured typeface as the application. */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+/*
+ * Design foundations and light theme tokens
+ * Edit the foundation values first; the semantic component tokens below map
+ * them to their application roles.
+ */
+:root {
+  /* Brand identity */
+  --brand-primary: #000080;
+  --brand-accent: #e69138;
+
+  /* Neutral foundation: canvas → muted region → elevated surface. */
+  --neutral-page: #eef1f5;
+  --neutral-surface: #ffffff;
+  --neutral-subtle: #f7f8fa;
+  --neutral-border: #d8dbe2;
+  --neutral-input: #c8ccd5;
+
+  /* Text hierarchy */
+  --text-primary: #16181d;
+  --text-secondary: #5f6470;
+  --text-inverse: #ffffff;
+
+  /* Page and elevated surfaces */
+  --background: var(--neutral-page);
+  --foreground: var(--text-primary);
+
+  --card: var(--neutral-surface);
+  --card-foreground: var(--text-primary);
+
+  --popover: var(--neutral-surface);
+  --popover-foreground: var(--text-primary);
+
+  /* Actions */
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--text-inverse);
+
+  --secondary: var(--neutral-subtle);
+  --secondary-foreground: var(--text-primary);
+
+  /* Low-emphasis content */
+  --muted: var(--neutral-subtle);
+  --muted-foreground: var(--text-secondary);
+
+  /* Hovered and highlighted content */
+  --accent: #fff2df;
+  --accent-foreground: #573000;
+
+  /* Semantic states */
+  --success: #15803d;
+  --success-foreground: #ffffff;
+
+  --warning: #b45309;
+  --warning-foreground: #ffffff;
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  /* Structure and interaction */
+  --border: var(--neutral-border);
+  --input: var(--neutral-input);
+  --ring: var(--brand-accent);
+
+  /* Master shape */
+  --radius: 0.625rem;
+
+  /* Chart roles: keep these meanings consistent across visualizations. */
+  --chart-1: #000080; /* Views or primary performance */
+  --chart-2: #e69138; /* Engagement or highlighted performance */
+  --chart-3: #2878b5; /* Clips */
+  --chart-4: #2f855a; /* Positive growth */
+  --chart-5: #8b5cf6; /* Comparative or secondary data */
+
+  /* Sidebar */
+  --sidebar: var(--neutral-surface);
+  --sidebar-foreground: var(--text-primary);
+
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: var(--text-inverse);
+
+  --sidebar-accent: #fff2df;
+  --sidebar-accent-foreground: #573000;
+
+  --sidebar-border: var(--neutral-border);
+  --sidebar-ring: var(--brand-accent);
+
+  /* shadow scale: change --shadow in :root to reshape the whole interface. */
+  --shadow-sm: 0 1px 2px rgba(0 0 0 / 0.05);
+  --shadow-md: 0 4px 12px rgba(0 0 0 / 0.08);
+  --shadow-lg: 0 12px 30px rgba(0 0 0 / 0.12);
+}
+/* Dark mode currently preserves this light foundation until a dark palette is defined. */
+.dark {
+  /* Page and elevated surfaces. */
+  --background: var(--neutral-page);
+  --foreground: var(--text-primary);
+  --card: var(--neutral-surface);
+  --card-foreground: var(--text-primary);
+  --popover: var(--neutral-surface);
+  --popover-foreground: var(--text-primary);
+
+  /* Brand, supporting, subtle, and highlighted actions/surfaces. */
+  --primary: var(--brand-primary);
+  --primary-foreground: var(--text-inverse);
+  --secondary: var(--neutral-subtle);
+  --secondary-foreground: var(--text-primary);
+  --muted: var(--neutral-subtle);
+  --muted-foreground: var(--text-secondary);
+  --accent: var(--brand-accent);
+  --accent-foreground: var(--text-primary);
+
+  /* Destructive states, borders, form fields, and focus rings. */
+  --destructive: #dc2626;
+  --border: var(--neutral-border);
+  --input: var(--neutral-input);
+  --ring: var(--brand-accent);
+
+  /* Chart roles match the light-theme meanings above. */
+  --chart-1: #000080; /* Views or primary performance */
+  --chart-2: #e69138; /* Engagement or highlighted performance */
+  --chart-3: #2878b5; /* Clips */
+  --chart-4: #2f855a; /* Positive growth */
+  --chart-5: #8b5cf6; /* Comparative or secondary data */
+
+  /* Sidebar surfaces, actions, borders, and focus state. */
+  --sidebar: var(--neutral-surface);
+  --sidebar-foreground: var(--text-primary);
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: var(--text-inverse);
+  --sidebar-accent: var(--neutral-subtle);
+  --sidebar-accent-foreground: var(--text-primary);
+  --sidebar-border: var(--neutral-border);
+  --sidebar-ring: var(--brand-accent);
+}
+
+/* Apply the tokens as application-wide defaults. */
+@layer base {
+  /* Every element receives the shared border and focus-outline colors. */
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  /* The document uses the active theme's page and text colors. */
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* The default application typeface comes from the sans font token. */
+  html {
+    @apply font-sans;
+  }
+}
